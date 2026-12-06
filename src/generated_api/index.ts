@@ -3939,7 +3939,27 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
       "type": "object",
       "required": [],
       "additionalProperties": false,
-      "properties": {}
+      "properties": {
+        "targetPlatform": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "serviceLabel": {
+          "type": "string"
+        },
+        "binaryPath": {
+          "type": "string"
+        },
+        "plistPath": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
     },
     "returnType": {
       "type": "object",
@@ -3989,7 +4009,21 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
       "type": "object",
       "required": [],
       "additionalProperties": false,
-      "properties": {}
+      "properties": {
+        "targetPlatform": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "serviceLabel": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
     },
     "returnType": {
       "type": "object",
@@ -4039,7 +4073,21 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
       "type": "object",
       "required": [],
       "additionalProperties": false,
-      "properties": {}
+      "properties": {
+        "targetPlatform": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "serviceLabel": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
     },
     "returnType": {
       "type": "object",
@@ -4089,7 +4137,21 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
       "type": "object",
       "required": [],
       "additionalProperties": false,
-      "properties": {}
+      "properties": {
+        "targetPlatform": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "serviceLabel": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
     },
     "returnType": {
       "type": "object",
@@ -4139,7 +4201,21 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
       "type": "object",
       "required": [],
       "additionalProperties": false,
-      "properties": {}
+      "properties": {
+        "targetPlatform": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "serviceLabel": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
     },
     "returnType": {
       "type": "object",
