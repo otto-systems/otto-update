@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- Bumped Otto Update bugfix version metadata to `0.2.7` (`package.json`, `package-lock.json`, gitops sync index, Cargo lock metadata).
 - Extracted command service layer into standalone repo and rewired all Otto repos to use it.
 - Refreshed migration reports, workspace cleanup evidence, and validation records for the standalone command-service wiring.
 

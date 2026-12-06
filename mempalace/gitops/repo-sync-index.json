@@ -1,7 +1,7 @@
 {
     "repo":  "otto-update",
     "syncedAt":  "2026-08-02T22:30:00.000Z",
-    "targetVersion":  "0.2.6",
+    "targetVersion":  "0.2.7",
     "manifestConsistency":  "validated",
     "schemaConsistency":  "validated",
     "versionStatus":  "aligned_local_workspace",
