@@ -2618,6 +2618,67 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.artifact.verify.signature",
+    "description": "Verify artifact signature and signer trust policy.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "artifactPath",
+        "signaturePath"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artifactPath": {
+          "type": "string"
+        },
+        "signaturePath": {
+          "type": "string"
+        },
+        "allowedSigners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "artifactPath",
+        "signaturePath",
+        "checks",
+        "failures",
+        "trustDecision"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoArtifactVerifySignatureError"
+    ],
+    "permissions": [
+      "otto:trust:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "artifactVerifySignature",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/artifact/verify/signature"
+      },
+      "cli": {
+        "group": "otto-artifact",
+        "command": "verify-signature"
+      },
+      "operationId": "ottoArtifactVerifySignature"
+    }
+  },
+  {
     "name": "otto.backup.create.snapshot",
     "description": "Create a recovery snapshot for deployment and lifecycle rollback.",
     "parameters": {
@@ -2729,6 +2790,120 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "list-snapshots"
       },
       "operationId": "ottoBackupListSnapshots"
+    }
+  },
+  {
+    "name": "otto.channel.policy.evaluate",
+    "description": "Evaluate release channel transition and staleness policy.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "fromChannel": {
+          "type": "string"
+        },
+        "toChannel": {
+          "type": "string"
+        },
+        "staleDays": {
+          "type": "number",
+          "default": 0
+        },
+        "maxStaleDays": {
+          "type": "number",
+          "default": 30
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "fromChannel",
+        "toChannel",
+        "checks",
+        "failures",
+        "decision"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoChannelPolicyEvaluateError"
+    ],
+    "permissions": [
+      "otto:transaction:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "channelPolicyEvaluate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/channel/policy/evaluate"
+      },
+      "cli": {
+        "group": "otto-channel",
+        "command": "policy-evaluate"
+      },
+      "operationId": "ottoChannelPolicyEvaluate"
+    }
+  },
+  {
+    "name": "otto.compat.validate.handshake",
+    "description": "Validate current-to-target version compatibility handshake.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "currentVersion",
+        "targetVersion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "currentVersion": {
+          "type": "string"
+        },
+        "targetVersion": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "currentVersion",
+        "targetVersion",
+        "checks",
+        "failures"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoCompatValidateHandshakeError"
+    ],
+    "permissions": [
+      "otto:transaction:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "compatValidateHandshake",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/compat/validate/handshake"
+      },
+      "cli": {
+        "group": "otto-compat",
+        "command": "validate-handshake"
+      },
+      "operationId": "ottoCompatValidateHandshake"
     }
   },
   {
@@ -3077,6 +3252,66 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.distribution.trust.decide",
+    "description": "Evaluate distribution trust decision per target platform requirements.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "osTarget",
+        "signatureOk"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "osTarget": {
+          "type": "string"
+        },
+        "signatureOk": {
+          "type": "boolean"
+        },
+        "notarizationOk": {
+          "type": "boolean"
+        },
+        "repositoryTrustOk": {
+          "type": "boolean"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "osTarget",
+        "checks",
+        "failures",
+        "decision"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoDistributionTrustDecideError"
+    ],
+    "permissions": [
+      "otto:trust:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "distributionTrustDecide",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/distribution/trust/decide"
+      },
+      "cli": {
+        "group": "otto-distribution",
+        "command": "trust-decide"
+      },
+      "operationId": "ottoDistributionTrustDecide"
+    }
+  },
+  {
     "name": "otto.env.validate.host",
     "description": "Validate target host platform and architecture readiness.",
     "parameters": {
@@ -3341,6 +3576,177 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "orchestrate"
       },
       "operationId": "ottoInstallOrchestrate"
+    }
+  },
+  {
+    "name": "otto.install.transaction.abort",
+    "description": "Abort an active install/update transaction and optionally rollback.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "transactionId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "transactionId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "autoRollback": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "transactionId",
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoInstallTransactionAbortError"
+    ],
+    "permissions": [
+      "otto:transaction:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "installTransactionAbort",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/install/transaction/abort"
+      },
+      "cli": {
+        "group": "otto-install",
+        "command": "transaction-abort"
+      },
+      "operationId": "ottoInstallTransactionAbort"
+    }
+  },
+  {
+    "name": "otto.install.transaction.begin",
+    "description": "Begin an install/update transaction with optional safety backup.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "type": "string"
+        },
+        "autoBackup": {
+          "type": "boolean",
+          "default": true
+        },
+        "includePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        },
+        "context": {
+          "type": "object"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "transactionId",
+        "operation",
+        "status",
+        "startedAt"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoInstallTransactionBeginError"
+    ],
+    "permissions": [
+      "otto:transaction:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "installTransactionBegin",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/install/transaction/begin"
+      },
+      "cli": {
+        "group": "otto-install",
+        "command": "transaction-begin"
+      },
+      "operationId": "ottoInstallTransactionBegin"
+    }
+  },
+  {
+    "name": "otto.install.transaction.commit",
+    "description": "Commit an active install/update transaction.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "transactionId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "transactionId": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "object"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "transactionId",
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoInstallTransactionCommitError"
+    ],
+    "permissions": [
+      "otto:transaction:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "installTransactionCommit",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/install/transaction/commit"
+      },
+      "cli": {
+        "group": "otto-install",
+        "command": "transaction-commit"
+      },
+      "operationId": "ottoInstallTransactionCommit"
     }
   },
   {
@@ -3666,6 +4072,56 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.manifest.verify.provenance",
+    "description": "Verify install manifest provenance metadata and trust requirements.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "manifestPath"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "manifestPath",
+        "checks",
+        "failures",
+        "trustDecision"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoManifestVerifyProvenanceError"
+    ],
+    "permissions": [
+      "otto:trust:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "manifestVerifyProvenance",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/manifest/verify/provenance"
+      },
+      "cli": {
+        "group": "otto-manifest",
+        "command": "verify-provenance"
+      },
+      "operationId": "ottoManifestVerifyProvenance"
+    }
+  },
+  {
     "name": "otto.notification.emit",
     "description": "Emit a persistent Otto user-facing notification.",
     "parameters": {
@@ -3885,6 +4341,59 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.package.verify.provenance",
+    "description": "Verify package provenance metadata and trust requirements.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "packagePath"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "packagePath": {
+          "type": "string"
+        },
+        "expectedRepository": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "packagePath",
+        "checks",
+        "failures",
+        "trustDecision"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoPackageVerifyProvenanceError"
+    ],
+    "permissions": [
+      "otto:trust:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "packageVerifyProvenance",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/package/verify/provenance"
+      },
+      "cli": {
+        "group": "otto-package",
+        "command": "verify-provenance"
+      },
+      "operationId": "ottoPackageVerifyProvenance"
+    }
+  },
+  {
     "name": "otto.recovery.policy.evaluate",
     "description": "Evaluate autonomous remediation policy action (retry, rollback, escalate).",
     "parameters": {
@@ -4023,6 +4532,73 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "repair-execute"
       },
       "operationId": "ottoRecoveryRepairExecute"
+    }
+  },
+  {
+    "name": "otto.release.trust.decide",
+    "description": "Evaluate release trust decision from signature and provenance checks.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "signatureOk",
+        "packageProvenanceOk",
+        "manifestProvenanceOk"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "signatureOk": {
+          "type": "boolean"
+        },
+        "packageProvenanceOk": {
+          "type": "boolean"
+        },
+        "manifestProvenanceOk": {
+          "type": "boolean"
+        },
+        "channel": {
+          "type": "string"
+        },
+        "allowedChannels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "channel",
+        "checks",
+        "failures",
+        "decision"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoReleaseTrustDecideError"
+    ],
+    "permissions": [
+      "otto:trust:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "releaseTrustDecide",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/release/trust/decide"
+      },
+      "cli": {
+        "group": "otto-release",
+        "command": "trust-decide"
+      },
+      "operationId": "ottoReleaseTrustDecide"
     }
   },
   {
@@ -4235,6 +4811,95 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "telemetry snapshot"
       },
       "operationId": "ottoTelemetrySnapshot"
+    }
+  },
+  {
+    "name": "otto.update.transaction.apply",
+    "description": "Apply update using transactional safety and rollback-aware orchestration.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "currentVersion",
+        "targetVersion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "currentVersion": {
+          "type": "string"
+        },
+        "targetVersion": {
+          "type": "string"
+        },
+        "fromChannel": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string"
+        },
+        "staleDays": {
+          "type": "number",
+          "default": 0
+        },
+        "maxStaleDays": {
+          "type": "number",
+          "default": 30
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "installRoot": {
+          "type": "string"
+        },
+        "includePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        },
+        "forceFail": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "transactionId",
+        "stage"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoUpdateTransactionApplyError"
+    ],
+    "permissions": [
+      "otto:transaction:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoTrustTransactionHardening.mjs",
+      "handlerExport": "updateTransactionApply",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/update/transaction/apply"
+      },
+      "cli": {
+        "group": "otto-update",
+        "command": "transaction-apply"
+      },
+      "operationId": "ottoUpdateTransactionApply"
     }
   },
   {
