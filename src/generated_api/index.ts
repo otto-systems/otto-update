@@ -18,6 +18,121 @@ export type GeneratedCommandSchema = {
 
 export const generatedCommandSchemas: GeneratedCommandSchema[] = [
   {
+    "name": "ai.discovery.inventory",
+    "description": "Read the persisted AI discovery inventory.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "nodes"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "nodes": {
+          "type": "array"
+        }
+      }
+    },
+    "errorTypes": [
+      "DiscoveryCommandError"
+    ],
+    "permissions": [
+      "ai-discovery:read"
+    ],
+    "routing": {
+      "handlerModule": "aiDiscovery.mjs",
+      "handlerExport": "inventory",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "GET",
+        "path": "/v1/commands/ai/discovery/inventory"
+      },
+      "cli": {
+        "group": "ai",
+        "command": "discovery inventory"
+      },
+      "operationId": "aiDiscoveryInventory"
+    }
+  },
+  {
+    "name": "ai.discovery.scan",
+    "description": "Scan the local machine for AI runtimes, models, MCP servers, endpoints, and repositories.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "rootPath": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "scannedAt",
+        "resourceCount",
+        "registryCount",
+        "nodes"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "scannedAt": {
+          "type": "string"
+        },
+        "resourceCount": {
+          "type": "integer"
+        },
+        "registryCount": {
+          "type": "integer"
+        },
+        "nodes": {
+          "type": "array"
+        }
+      }
+    },
+    "errorTypes": [
+      "DiscoveryCommandError"
+    ],
+    "permissions": [
+      "ai-discovery:read",
+      "ai-discovery:execute"
+    ],
+    "routing": {
+      "handlerModule": "aiDiscovery.mjs",
+      "handlerExport": "scan",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/ai/discovery/scan"
+      },
+      "cli": {
+        "group": "ai",
+        "command": "discovery scan"
+      },
+      "operationId": "aiDiscoveryScan"
+    }
+  },
+  {
     "name": "config.set",
     "description": "Mutate OttoUpdate server configuration.",
     "parameters": {
@@ -150,6 +265,822 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "data.pack",
+    "description": "Package text content using optional compression and base64 encoding.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "codec": {
+          "type": "string",
+          "enum": [
+            "none",
+            "gzip",
+            "brotli"
+          ],
+          "default": "none"
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "base64"
+          ],
+          "default": "base64"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "encoded",
+        "codec",
+        "encoding",
+        "originalBytes",
+        "packagedBytes",
+        "compressionRatio"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "encoded": {
+          "type": "string"
+        },
+        "codec": {
+          "type": "string"
+        },
+        "encoding": {
+          "type": "string"
+        },
+        "originalBytes": {
+          "type": "number"
+        },
+        "packagedBytes": {
+          "type": "number"
+        },
+        "compressionRatio": {
+          "type": "number"
+        }
+      }
+    },
+    "errorTypes": [
+      "DataPackError"
+    ],
+    "permissions": [
+      "data:write"
+    ],
+    "routing": {
+      "handlerModule": "dataPack.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/data/pack"
+      },
+      "cli": {
+        "group": "data",
+        "command": "pack"
+      },
+      "operationId": "dataPack"
+    }
+  },
+  {
+    "name": "data.records.export",
+    "description": "Export records into json, jsonl, or csv content.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "jsonl",
+            "csv"
+          ],
+          "default": "json"
+        },
+        "pretty": {
+          "type": "boolean",
+          "default": false
+        },
+        "columnOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "body",
+        "format",
+        "count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "errorTypes": [
+      "DataRecordsExportError"
+    ],
+    "permissions": [
+      "data:read"
+    ],
+    "routing": {
+      "handlerModule": "dataRecordsExport.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/data/records/export"
+      },
+      "cli": {
+        "group": "data",
+        "command": "records-export"
+      },
+      "operationId": "dataRecordsExport"
+    }
+  },
+  {
+    "name": "data.records.import",
+    "description": "Import records from json, jsonl, or csv content.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "jsonl",
+            "csv"
+          ],
+          "default": "json"
+        },
+        "requiredColumns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowedColumns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "strictUnknownColumns": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "records",
+        "format",
+        "count",
+        "rejectedCount",
+        "issues"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "format": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        },
+        "rejectedCount": {
+          "type": "number"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "column",
+              "code",
+              "message"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "row": {
+                "type": "number"
+              },
+              "column": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "errorTypes": [
+      "DataRecordsImportError"
+    ],
+    "permissions": [
+      "data:read"
+    ],
+    "routing": {
+      "handlerModule": "dataRecordsImport.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/data/records/import"
+      },
+      "cli": {
+        "group": "data",
+        "command": "records-import"
+      },
+      "operationId": "dataRecordsImport"
+    }
+  },
+  {
+    "name": "data.unpack",
+    "description": "Decode and optionally decompress packaged base64 payload content.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "encoded"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "encoded": {
+          "type": "string"
+        },
+        "codec": {
+          "type": "string",
+          "enum": [
+            "none",
+            "gzip",
+            "brotli"
+          ],
+          "default": "none"
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "base64"
+          ],
+          "default": "base64"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "content",
+        "codec",
+        "encoding",
+        "packagedBytes",
+        "unpackedBytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "codec": {
+          "type": "string"
+        },
+        "encoding": {
+          "type": "string"
+        },
+        "packagedBytes": {
+          "type": "number"
+        },
+        "unpackedBytes": {
+          "type": "number"
+        }
+      }
+    },
+    "errorTypes": [
+      "DataUnpackError"
+    ],
+    "permissions": [
+      "data:read"
+    ],
+    "routing": {
+      "handlerModule": "dataUnpack.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/data/unpack"
+      },
+      "cli": {
+        "group": "data",
+        "command": "unpack"
+      },
+      "operationId": "dataUnpack"
+    }
+  },
+  {
+    "name": "maestro.context.archive",
+    "description": "Archive a deprecated context.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "contextId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contextId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:archive"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextArchive",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.archive"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "archive"
+      },
+      "operationId": "contextArchive"
+    }
+  },
+  {
+    "name": "maestro.context.create",
+    "description": "Create a versioned context draft.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "context"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:create"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextCreate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.create"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "create"
+      },
+      "operationId": "contextCreate"
+    }
+  },
+  {
+    "name": "maestro.context.deprecate",
+    "description": "Deprecate a shared context.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "contextId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contextId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:deprecate"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextDeprecate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.deprecate"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "deprecate"
+      },
+      "operationId": "contextDeprecate"
+    }
+  },
+  {
+    "name": "maestro.context.get",
+    "description": "Get a context asset and optional version.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "contextId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contextId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:get"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextGet",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.get"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "get"
+      },
+      "operationId": "contextGet"
+    }
+  },
+  {
+    "name": "maestro.context.list",
+    "description": "List canonical context assets.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "filter": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:list"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextList",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.list"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "list"
+      },
+      "operationId": "contextList"
+    }
+  },
+  {
+    "name": "maestro.context.preview-with-prompt",
+    "description": "Compose a prompt and context preview without provider inference.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "promptId",
+        "promptVersion",
+        "contextId",
+        "version",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "promptId": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "contextId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:preview-with-prompt"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextPreviewWithPrompt",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.preview-with-prompt"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "preview-with-prompt"
+      },
+      "operationId": "contextPreviewWithPrompt"
+    }
+  },
+  {
+    "name": "maestro.context.serialize",
+    "description": "Serialize an exact context version.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "contextId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contextId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:serialize"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextSerialize",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.serialize"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "serialize"
+      },
+      "operationId": "contextSerialize"
+    }
+  },
+  {
+    "name": "maestro.context.share",
+    "description": "Share a context draft.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "contextId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contextId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:share"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextShare",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.share"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "share"
+      },
+      "operationId": "contextShare"
+    }
+  },
+  {
+    "name": "maestro.context.update",
+    "description": "Create a new context draft version.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "context"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:context:update"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "contextUpdate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.context.update"
+      },
+      "cli": {
+        "group": "maestro-context",
+        "command": "update"
+      },
+      "operationId": "contextUpdate"
+    }
+  },
+  {
     "name": "maestro.install",
     "description": "Install Maestro runtime via Otto lifecycle hooks.",
     "parameters": {
@@ -196,6 +1127,1011 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "install"
       },
       "operationId": "maestroInstall"
+    }
+  },
+  {
+    "name": "maestro.profile.create",
+    "description": "Create an Agent Profile draft.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "profile"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:profile:create"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "profileCreate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.profile.create"
+      },
+      "cli": {
+        "group": "maestro-profile",
+        "command": "create"
+      },
+      "operationId": "profileCreate"
+    }
+  },
+  {
+    "name": "maestro.profile.get",
+    "description": "Get an Agent Profile and optional version.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profileId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:profile:read"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "profileGet",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.profile.get"
+      },
+      "cli": {
+        "group": "maestro-profile",
+        "command": "get"
+      },
+      "operationId": "profileGet"
+    }
+  },
+  {
+    "name": "maestro.profile.list",
+    "description": "List Agent Profiles with optional filters.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "filter": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:profile:read"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "profileList",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.profile.list"
+      },
+      "cli": {
+        "group": "maestro-profile",
+        "command": "list"
+      },
+      "operationId": "profileList"
+    }
+  },
+  {
+    "name": "maestro.profile.sandbox",
+    "description": "Transition an Agent Profile draft to Sandboxed Testing.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "profileId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profileId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:profile:update"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "profileSandbox",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.profile.sandbox"
+      },
+      "cli": {
+        "group": "maestro-profile",
+        "command": "sandbox"
+      },
+      "operationId": "profileSandbox"
+    }
+  },
+  {
+    "name": "maestro.profile.update",
+    "description": "Update an Agent Profile draft and create a new profile version.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "profile"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:profile:update"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "profileUpdate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.profile.update"
+      },
+      "cli": {
+        "group": "maestro-profile",
+        "command": "update"
+      },
+      "operationId": "profileUpdate"
+    }
+  },
+  {
+    "name": "maestro.prompt.archive",
+    "description": "Archive a deprecated prompt.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "promptId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "promptId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:archive"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptArchive",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.archive"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "archive"
+      },
+      "operationId": "promptArchive"
+    }
+  },
+  {
+    "name": "maestro.prompt.create",
+    "description": "Create a versioned prompt draft.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "prompt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:create"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptCreate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.create"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "create"
+      },
+      "operationId": "promptCreate"
+    }
+  },
+  {
+    "name": "maestro.prompt.deprecate",
+    "description": "Deprecate a shared prompt.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "promptId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "promptId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:deprecate"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptDeprecate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.deprecate"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "deprecate"
+      },
+      "operationId": "promptDeprecate"
+    }
+  },
+  {
+    "name": "maestro.prompt.get",
+    "description": "Get a prompt asset and optional version.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "promptId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "promptId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:get"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptGet",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.get"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "get"
+      },
+      "operationId": "promptGet"
+    }
+  },
+  {
+    "name": "maestro.prompt.list",
+    "description": "List canonical prompt assets.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "filter": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:list"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptList",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.list"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "list"
+      },
+      "operationId": "promptList"
+    }
+  },
+  {
+    "name": "maestro.prompt.render",
+    "description": "Render a prompt with explicit preview values.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "promptId",
+        "version",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "promptId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:render"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptRender",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.render"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "render"
+      },
+      "operationId": "promptRender"
+    }
+  },
+  {
+    "name": "maestro.prompt.share",
+    "description": "Share a validated prompt draft.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "promptId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "promptId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:share"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptShare",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.share"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "share"
+      },
+      "operationId": "promptShare"
+    }
+  },
+  {
+    "name": "maestro.prompt.update",
+    "description": "Create a new version of a prompt draft.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "prompt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:prompt:update"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "promptUpdate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.prompt.update"
+      },
+      "cli": {
+        "group": "maestro-prompt",
+        "command": "update"
+      },
+      "operationId": "promptUpdate"
+    }
+  },
+  {
+    "name": "maestro.registry.activate",
+    "description": "Activate a registered canonical resource.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "resourceId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resourceId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:activate"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryActivate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.activate"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "activate"
+      },
+      "operationId": "registryActivate"
+    }
+  },
+  {
+    "name": "maestro.registry.deprecate",
+    "description": "Deprecate an active canonical resource.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "resourceId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resourceId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:deprecate"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryDeprecate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.deprecate"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "deprecate"
+      },
+      "operationId": "registryDeprecate"
+    }
+  },
+  {
+    "name": "maestro.registry.discover",
+    "description": "Record a discovered resource before registration.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "resource"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:discover"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryDiscover",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.discover"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "discover"
+      },
+      "operationId": "registryDiscover"
+    }
+  },
+  {
+    "name": "maestro.registry.get",
+    "description": "Get a canonical registry resource by identity and optional version.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "resourceId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resourceId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:get"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryGet",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.get"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "get"
+      },
+      "operationId": "registryGet"
+    }
+  },
+  {
+    "name": "maestro.registry.health",
+    "description": "Report canonical registry lifecycle and health counts.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:health"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryHealth",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.health"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "health"
+      },
+      "operationId": "registryHealth"
+    }
+  },
+  {
+    "name": "maestro.registry.list",
+    "description": "List canonical registry resources with optional filters.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "filter": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:list"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryList",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.list"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "list"
+      },
+      "operationId": "registryList"
+    }
+  },
+  {
+    "name": "maestro.registry.register",
+    "description": "Register a canonical Maestro provider, model, tool, or resource.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "resource"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:register"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryRegister",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.register"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "register"
+      },
+      "operationId": "registryRegister"
+    }
+  },
+  {
+    "name": "maestro.registry.retire",
+    "description": "Retire a canonical resource.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "resourceId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resourceId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:registry:retire"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "registryRetire",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.registry.retire"
+      },
+      "cli": {
+        "group": "maestro-registry",
+        "command": "retire"
+      },
+      "operationId": "registryRetire"
     }
   },
   {
@@ -334,6 +2270,989 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "update"
       },
       "operationId": "maestroUpdate"
+    }
+  },
+  {
+    "name": "maestro.workbench.archive",
+    "description": "Archive a Workbench session.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:workbench:archive"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "workbenchArchive",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.workbench.archive"
+      },
+      "cli": {
+        "group": "maestro-workbench",
+        "command": "archive"
+      },
+      "operationId": "workbenchArchive"
+    }
+  },
+  {
+    "name": "maestro.workbench.compose",
+    "description": "Compose a local Workbench preview without provider inference.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:workbench:compose"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "workbenchCompose",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.workbench.compose"
+      },
+      "cli": {
+        "group": "maestro-workbench",
+        "command": "compose"
+      },
+      "operationId": "workbenchCompose"
+    }
+  },
+  {
+    "name": "maestro.workbench.create",
+    "description": "Create a Workbench composition session.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "session"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:workbench:create"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "workbenchCreate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.workbench.create"
+      },
+      "cli": {
+        "group": "maestro-workbench",
+        "command": "create"
+      },
+      "operationId": "workbenchCreate"
+    }
+  },
+  {
+    "name": "maestro.workbench.get",
+    "description": "Get a saved Workbench session.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:workbench:get"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "workbenchGet",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.workbench.get"
+      },
+      "cli": {
+        "group": "maestro-workbench",
+        "command": "get"
+      },
+      "operationId": "workbenchGet"
+    }
+  },
+  {
+    "name": "maestro.workbench.list",
+    "description": "List saved Workbench sessions.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:workbench:list"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "workbenchList",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.workbench.list"
+      },
+      "cli": {
+        "group": "maestro-workbench",
+        "command": "list"
+      },
+      "operationId": "workbenchList"
+    }
+  },
+  {
+    "name": "maestro.workbench.update",
+    "description": "Update a Draft Workbench composition session.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "session"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "type": "object"
+        },
+        "actorId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "MaestroDomainCommandError"
+    ],
+    "permissions": [
+      "maestro:workbench:update"
+    ],
+    "routing": {
+      "handlerModule": "maestroDomains.mjs",
+      "handlerExport": "workbenchUpdate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/maestro.workbench.update"
+      },
+      "cli": {
+        "group": "maestro-workbench",
+        "command": "update"
+      },
+      "operationId": "workbenchUpdate"
+    }
+  },
+  {
+    "name": "otto.diagnostics.install",
+    "description": "Install a diagnostic package definition.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "packageId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "packageId": {
+          "type": "string"
+        },
+        "packageName": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "package",
+        "packages"
+      ]
+    },
+    "errorTypes": [
+      "DiagnosticsPackageError"
+    ],
+    "permissions": [
+      "diagnostics:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoDiagnostics.mjs",
+      "handlerExport": "install",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/diagnostics/install"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "diagnostics install"
+      },
+      "operationId": "ottoDiagnosticsInstall"
+    }
+  },
+  {
+    "name": "otto.diagnostics.packages",
+    "description": "List installed diagnostic packages.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "packages"
+      ]
+    },
+    "errorTypes": [
+      "DiagnosticsStorageError"
+    ],
+    "permissions": [
+      "diagnostics:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoDiagnostics.mjs",
+      "handlerExport": "listPackages",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "GET",
+        "path": "/v1/commands/otto/diagnostics/packages"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "diagnostics packages"
+      },
+      "operationId": "ottoDiagnosticsPackages"
+    }
+  },
+  {
+    "name": "otto.diagnostics.remove",
+    "description": "Remove an installed diagnostic package.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "packageId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "packageId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "packageId",
+        "packages"
+      ]
+    },
+    "errorTypes": [
+      "DiagnosticsPackageError"
+    ],
+    "permissions": [
+      "diagnostics:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoDiagnostics.mjs",
+      "handlerExport": "remove",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/diagnostics/remove"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "diagnostics remove"
+      },
+      "operationId": "ottoDiagnosticsRemove"
+    }
+  },
+  {
+    "name": "otto.diagnostics.repair",
+    "description": "Attempt install lifecycle repair from Diagnostics using Otto Maestro repair tooling.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "packageId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "packageId",
+        "repair",
+        "result",
+        "packages"
+      ]
+    },
+    "errorTypes": [
+      "DiagnosticsRepairError"
+    ],
+    "permissions": [
+      "diagnostics:execute"
+    ],
+    "routing": {
+      "handlerModule": "ottoDiagnostics.mjs",
+      "handlerExport": "repair",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/diagnostics/repair"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "diagnostics repair"
+      },
+      "operationId": "ottoDiagnosticsRepair"
+    }
+  },
+  {
+    "name": "otto.diagnostics.run",
+    "description": "Run all or selected installed diagnostic packages.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "packageIds": {
+          "type": "array"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "results",
+        "packages"
+      ]
+    },
+    "errorTypes": [
+      "DiagnosticsExecutionError"
+    ],
+    "permissions": [
+      "diagnostics:execute"
+    ],
+    "routing": {
+      "handlerModule": "ottoDiagnostics.mjs",
+      "handlerExport": "run",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/diagnostics/run"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "diagnostics run"
+      },
+      "operationId": "ottoDiagnosticsRun"
+    }
+  },
+  {
+    "name": "otto.diagnostics.update",
+    "description": "Update an installed diagnostic package.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "packageId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "packageId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "package",
+        "packages"
+      ]
+    },
+    "errorTypes": [
+      "DiagnosticsPackageError"
+    ],
+    "permissions": [
+      "diagnostics:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoDiagnostics.mjs",
+      "handlerExport": "update",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/diagnostics/update"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "diagnostics update"
+      },
+      "operationId": "ottoDiagnosticsUpdate"
+    }
+  },
+  {
+    "name": "otto.layout.get",
+    "description": "Read the user's persisted Maestro UI layout.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "layout"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "LayoutError"
+    ],
+    "permissions": [
+      "layout:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoLayout.mjs",
+      "handlerExport": "get",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "GET",
+        "path": "/v1/commands/otto/layout/get"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "layout get"
+      },
+      "operationId": "ottoLayoutGet"
+    }
+  },
+  {
+    "name": "otto.layout.reset",
+    "description": "Reset the user's Maestro UI layout to defaults.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "layout"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "LayoutError"
+    ],
+    "permissions": [
+      "layout:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoLayout.mjs",
+      "handlerExport": "reset",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/layout/reset"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "layout reset"
+      },
+      "operationId": "ottoLayoutReset"
+    }
+  },
+  {
+    "name": "otto.layout.save",
+    "description": "Persist the user's Maestro UI layout.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "layout"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "layout": {
+          "type": "object"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "LayoutError"
+    ],
+    "permissions": [
+      "layout:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoLayout.mjs",
+      "handlerExport": "save",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/layout/save"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "layout save"
+      },
+      "operationId": "ottoLayoutSave"
+    }
+  },
+  {
+    "name": "otto.logs.export",
+    "description": "Export filtered Otto notification log entries as CSV or JSONL.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "format"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "csv",
+            "jsonl"
+          ]
+        },
+        "severity": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "search": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoLogExportError"
+    ],
+    "permissions": [
+      "logs:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoNotification.mjs",
+      "handlerExport": "exportLogs",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/logs/export"
+      },
+      "cli": {
+        "group": "otto-logs",
+        "command": "export"
+      },
+      "operationId": "ottoLogsExport"
+    }
+  },
+  {
+    "name": "otto.logs.settings.get",
+    "description": "Read persisted Otto log retention settings.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "settings"
+      ]
+    },
+    "errorTypes": [
+      "LogSettingsError"
+    ],
+    "permissions": [
+      "logs:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoLogSettings.mjs",
+      "handlerExport": "get",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "GET",
+        "path": "/v1/commands/otto/logs/settings/get"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "logs settings get"
+      },
+      "operationId": "ottoLogsSettingsGet"
+    }
+  },
+  {
+    "name": "otto.logs.settings.save",
+    "description": "Persist Otto log retention settings.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "settings": {
+          "type": "object"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "settings"
+      ]
+    },
+    "errorTypes": [
+      "LogSettingsError"
+    ],
+    "permissions": [
+      "logs:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoLogSettings.mjs",
+      "handlerExport": "save",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/logs/settings/save"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "logs settings save"
+      },
+      "operationId": "ottoLogsSettingsSave"
+    }
+  },
+  {
+    "name": "otto.notification.emit",
+    "description": "Emit a persistent Otto user-facing notification.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "level",
+        "source",
+        "title",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "entryId"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "NotificationError"
+    ],
+    "permissions": [
+      "notifications:emit"
+    ],
+    "routing": {
+      "handlerModule": "ottoNotification.mjs",
+      "handlerExport": "emit",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/notification/emit"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "notification emit"
+      },
+      "operationId": "ottoNotificationEmit"
+    }
+  },
+  {
+    "name": "otto.notification.list",
+    "description": "Read recent persistent Otto notification entries.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "entries"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "NotificationError"
+    ],
+    "permissions": [
+      "notifications:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoNotification.mjs",
+      "handlerExport": "list",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "GET",
+        "path": "/v1/commands/otto/notification/list"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "notification list"
+      },
+      "operationId": "ottoNotificationList"
+    }
+  },
+  {
+    "name": "otto.telemetry.snapshot",
+    "description": "Collect a live host and Otto runtime telemetry snapshot.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "collectedAt",
+        "network",
+        "cpu",
+        "memory",
+        "storage",
+        "gpu",
+        "runtime"
+      ]
+    },
+    "errorTypes": [
+      "TelemetryError"
+    ],
+    "permissions": [
+      "telemetry:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoTelemetry.mjs",
+      "handlerExport": "snapshot",
+      "exposedAs": [
+        "api",
+        "cli"
+      ],
+      "http": {
+        "method": "GET",
+        "path": "/v1/commands/otto/telemetry/snapshot"
+      },
+      "cli": {
+        "group": "otto",
+        "command": "telemetry snapshot"
+      },
+      "operationId": "ottoTelemetrySnapshot"
     }
   },
   {
@@ -584,6 +3503,854 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "uninstall"
       },
       "operationId": "serviceUninstall"
+    }
+  },
+  {
+    "name": "standards.catalog.import",
+    "description": "Import standards catalog table rows from CSV/JSON payloads.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "table",
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "table": {
+          "type": "string",
+          "enum": [
+            "standards_catalog",
+            "nad_anchor",
+            "crosswalk_matches"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "csv",
+            "json",
+            "jsonl"
+          ],
+          "default": "csv"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "validate_only",
+            "apply"
+          ],
+          "default": "validate_only"
+        },
+        "content": {
+          "type": "string"
+        },
+        "strictUnknownColumns": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "table",
+        "mode",
+        "accepted",
+        "rejected",
+        "warnings",
+        "errors",
+        "records"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "table": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "accepted": {
+          "type": "number"
+        },
+        "rejected": {
+          "type": "number"
+        },
+        "warnings": {
+          "type": "number"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsCatalogImportError"
+    ],
+    "permissions": [
+      "standards:write"
+    ],
+    "routing": {
+      "handlerModule": "standardsCatalogImport.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/catalog/import"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "catalog-import"
+      },
+      "operationId": "standardsCatalogImport"
+    }
+  },
+  {
+    "name": "standards.catalog.validate",
+    "description": "Validate standards tables and cross-table constraints.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "standards_catalog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "nad_anchor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "issues",
+        "checkedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "checkedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsCatalogValidateError"
+    ],
+    "permissions": [
+      "standards:read"
+    ],
+    "routing": {
+      "handlerModule": "standardsCatalogValidate.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/catalog/validate"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "catalog-validate"
+      },
+      "operationId": "standardsCatalogValidate"
+    }
+  },
+  {
+    "name": "standards.crosswalk.query",
+    "description": "Query crosswalk rows by NAD, external, or match type filters.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "crosswalk_matches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nad_uid": {
+          "type": "string"
+        },
+        "external_uid": {
+          "type": "string"
+        },
+        "match_type": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "count",
+        "matches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsCrosswalkQueryError"
+    ],
+    "permissions": [
+      "standards:read"
+    ],
+    "routing": {
+      "handlerModule": "standardsCrosswalkQuery.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/crosswalk/query"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "crosswalk-query"
+      },
+      "operationId": "standardsCrosswalkQuery"
+    }
+  },
+  {
+    "name": "standards.crosswalk.refresh",
+    "description": "Build NAD-first ordered crosswalk rows for filtered scope.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "nad_anchor",
+        "crosswalk_matches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "grade_band": {
+          "type": "string"
+        },
+        "includeUnmatched": {
+          "type": "boolean",
+          "default": true
+        },
+        "standards_catalog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "nad_anchor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "count",
+        "rows",
+        "generatedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "generatedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsCrosswalkRefreshError"
+    ],
+    "permissions": [
+      "standards:read"
+    ],
+    "routing": {
+      "handlerModule": "standardsCrosswalkRefresh.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/crosswalk/refresh"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "crosswalk-refresh"
+      },
+      "operationId": "standardsCrosswalkRefresh"
+    }
+  },
+  {
+    "name": "standards.export.facts",
+    "description": "Generate FACTS-ready CSV output from approved standards mappings.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "standards_catalog",
+        "nad_anchor",
+        "crosswalk_matches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "grade_band": {
+          "type": "string"
+        },
+        "review_status": {
+          "type": "string",
+          "default": "approved"
+        },
+        "dedupe": {
+          "type": "boolean",
+          "default": true
+        },
+        "standards_catalog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "nad_anchor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "format",
+        "generatedAt",
+        "rowCount",
+        "body",
+        "subjectCoverage",
+        "duplicateSummary",
+        "qaChecklist",
+        "qaPassed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "rowCount": {
+          "type": "number"
+        },
+        "body": {
+          "type": "string"
+        },
+        "subjectCoverage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "qaPassed": {
+          "type": "boolean"
+        },
+        "duplicateSummary": {
+          "type": "object",
+          "required": [
+            "dedupeEnabled",
+            "duplicatesDetected",
+            "duplicatesSuppressed",
+            "remainingDuplicates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "dedupeEnabled": {
+              "type": "boolean"
+            },
+            "duplicatesDetected": {
+              "type": "number"
+            },
+            "duplicatesSuppressed": {
+              "type": "number"
+            },
+            "remainingDuplicates": {
+              "type": "number"
+            }
+          }
+        },
+        "qaChecklist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "passed",
+              "detail"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsExportFactsError"
+    ],
+    "permissions": [
+      "standards:read"
+    ],
+    "routing": {
+      "handlerModule": "standardsExportFacts.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/export/facts"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "export-facts"
+      },
+      "operationId": "standardsExportFacts"
+    }
+  },
+  {
+    "name": "standards.export.review",
+    "description": "Export workbook-compatible CSV bundle for standards verification review.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "standards_catalog",
+        "nad_anchor",
+        "crosswalk_matches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "output": {
+          "type": "string",
+          "enum": [
+            "csv_bundle"
+          ],
+          "default": "csv_bundle"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "grade_band": {
+          "type": "string"
+        },
+        "standards_catalog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "nad_anchor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "unmatched_external": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "format",
+        "generatedAt",
+        "sheetCount",
+        "sheets",
+        "reviewQueueCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "sheetCount": {
+          "type": "number"
+        },
+        "reviewQueueCount": {
+          "type": "number"
+        },
+        "sheets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "format",
+              "body",
+              "rowCount"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "format": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "rowCount": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsExportReviewError"
+    ],
+    "permissions": [
+      "standards:read"
+    ],
+    "routing": {
+      "handlerModule": "standardsExportReview.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/export/review"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "export-review"
+      },
+      "operationId": "standardsExportReview"
+    }
+  },
+  {
+    "name": "standards.review.writeback",
+    "description": "Apply reviewer decisions back onto standards crosswalk rows.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "crosswalk_matches",
+        "decisions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "match_uid"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "match_uid": {
+                "type": "string"
+              },
+              "review_status": {
+                "type": "string"
+              },
+              "reviewer": {
+                "type": "string"
+              },
+              "review_date": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "updated_at": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "applied",
+        "skipped",
+        "crosswalk_matches"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "type": "number"
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsReviewWritebackError"
+    ],
+    "permissions": [
+      "standards:write"
+    ],
+    "routing": {
+      "handlerModule": "standardsReviewWriteback.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/review/writeback"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "review-writeback"
+      },
+      "operationId": "standardsReviewWriteback"
+    }
+  },
+  {
+    "name": "standards.search",
+    "description": "Search NAD and external standards with optional filters.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "framework_family": {
+          "type": "string"
+        },
+        "state_code": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "number",
+          "default": 100
+        },
+        "standards_catalog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "nad_anchor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "crosswalk_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "count",
+        "results"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "errorTypes": [
+      "StandardsSearchError"
+    ],
+    "permissions": [
+      "standards:read"
+    ],
+    "routing": {
+      "handlerModule": "standardsSearch.mjs",
+      "handlerExport": "handle",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/standards/search"
+      },
+      "cli": {
+        "group": "standards",
+        "command": "search"
+      },
+      "operationId": "standardsSearch"
     }
   }
 ] as GeneratedCommandSchema[];
