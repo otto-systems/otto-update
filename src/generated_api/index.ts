@@ -2618,6 +2618,120 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.backup.create.snapshot",
+    "description": "Create a recovery snapshot for deployment and lifecycle rollback.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "includePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "snapshotId",
+        "category",
+        "reason",
+        "createdAt",
+        "dryRun",
+        "summary",
+        "state"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoBackupCreateError"
+    ],
+    "permissions": [
+      "otto:recovery:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoRecoveryCore.mjs",
+      "handlerExport": "backupCreateSnapshot",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/backup/create/snapshot"
+      },
+      "cli": {
+        "group": "otto-backup",
+        "command": "create-snapshot"
+      },
+      "operationId": "ottoBackupCreateSnapshot"
+    }
+  },
+  {
+    "name": "otto.backup.list.snapshots",
+    "description": "List recovery snapshots available for restore and rollback flows.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer"
+        },
+        "includePreview": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "count",
+        "snapshots"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoBackupListError"
+    ],
+    "permissions": [
+      "otto:recovery:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoRecoveryCore.mjs",
+      "handlerExport": "backupListSnapshots",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "GET",
+        "path": "/v1/commands/otto/backup/list/snapshots"
+      },
+      "cli": {
+        "group": "otto-backup",
+        "command": "list-snapshots"
+      },
+      "operationId": "ottoBackupListSnapshots"
+    }
+  },
+  {
     "name": "otto.diagnostics.install",
     "description": "Install a diagnostic package definition.",
     "parameters": {
@@ -2768,6 +2882,14 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
       "properties": {
         "packageId": {
           "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        },
+        "autoRollback": {
+          "type": "boolean",
+          "default": true
         }
       }
     },
@@ -3103,6 +3225,10 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         },
         "requirePython": {
           "type": "boolean"
+        },
+        "autoRollbackOnFailure": {
+          "type": "boolean",
+          "default": true
         },
         "ottoPayloadPath": {
           "type": "string"
@@ -3592,6 +3718,173 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "verify-manifest"
       },
       "operationId": "ottoPackageVerifyManifest"
+    }
+  },
+  {
+    "name": "otto.restore.execute.snapshot",
+    "description": "Restore files from a recovery snapshot.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "snapshotId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "snapshotId": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "snapshotId",
+        "snapshotPath",
+        "dryRun",
+        "restoredAt",
+        "restoredPathCount",
+        "removedPathCount",
+        "restoredPaths",
+        "removedPaths"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoRestoreExecuteError"
+    ],
+    "permissions": [
+      "otto:recovery:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoRecoveryCore.mjs",
+      "handlerExport": "restoreExecuteSnapshot",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/restore/execute/snapshot"
+      },
+      "cli": {
+        "group": "otto-restore",
+        "command": "execute-snapshot"
+      },
+      "operationId": "ottoRestoreExecuteSnapshot"
+    }
+  },
+  {
+    "name": "otto.rollback.execute.state",
+    "description": "Execute rollback by restoring a recovery snapshot.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "snapshotId": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "rollbackId",
+        "snapshotId",
+        "trigger",
+        "reason",
+        "dryRun",
+        "validation",
+        "restore"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoRollbackExecuteError"
+    ],
+    "permissions": [
+      "otto:recovery:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoRecoveryCore.mjs",
+      "handlerExport": "rollbackExecuteState",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/rollback/execute/state"
+      },
+      "cli": {
+        "group": "otto-rollback",
+        "command": "execute-state"
+      },
+      "operationId": "ottoRollbackExecuteState"
+    }
+  },
+  {
+    "name": "otto.rollback.validate.state",
+    "description": "Validate rollback readiness against available recovery snapshots.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "snapshotId": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "snapshotId",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoRollbackValidateError"
+    ],
+    "permissions": [
+      "otto:recovery:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoRecoveryCore.mjs",
+      "handlerExport": "rollbackValidateState",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/rollback/validate/state"
+      },
+      "cli": {
+        "group": "otto-rollback",
+        "command": "validate-state"
+      },
+      "operationId": "ottoRollbackValidateState"
     }
   },
   {
