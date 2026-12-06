@@ -3,7 +3,7 @@
 
 import { executeGeneratedCommand } from "../generated_api/index.js";
 
-export type GeneratedCliCommandName = "ai.discovery.inventory" | "ai.discovery.scan" | "config.set" | "config.show" | "data.pack" | "data.records.export" | "data.records.import" | "data.unpack" | "maestro.context.archive" | "maestro.context.create" | "maestro.context.deprecate" | "maestro.context.get" | "maestro.context.list" | "maestro.context.preview-with-prompt" | "maestro.context.serialize" | "maestro.context.share" | "maestro.context.update" | "maestro.install" | "maestro.profile.create" | "maestro.profile.get" | "maestro.profile.list" | "maestro.profile.sandbox" | "maestro.profile.update" | "maestro.prompt.archive" | "maestro.prompt.create" | "maestro.prompt.deprecate" | "maestro.prompt.get" | "maestro.prompt.list" | "maestro.prompt.render" | "maestro.prompt.share" | "maestro.prompt.update" | "maestro.registry.activate" | "maestro.registry.deprecate" | "maestro.registry.discover" | "maestro.registry.get" | "maestro.registry.health" | "maestro.registry.list" | "maestro.registry.register" | "maestro.registry.retire" | "maestro.repair" | "maestro.uninstall" | "maestro.update" | "maestro.workbench.archive" | "maestro.workbench.compose" | "maestro.workbench.create" | "maestro.workbench.get" | "maestro.workbench.list" | "maestro.workbench.update" | "otto.diagnostics.install" | "otto.diagnostics.packages" | "otto.diagnostics.remove" | "otto.diagnostics.repair" | "otto.diagnostics.run" | "otto.diagnostics.update" | "otto.layout.get" | "otto.layout.reset" | "otto.layout.save" | "otto.logs.export" | "otto.logs.settings.get" | "otto.logs.settings.save" | "otto.notification.emit" | "otto.notification.list" | "otto.telemetry.snapshot" | "service.install" | "service.start" | "service.status" | "service.stop" | "service.uninstall" | "standards.catalog.import" | "standards.catalog.validate" | "standards.crosswalk.query" | "standards.crosswalk.refresh" | "standards.export.facts" | "standards.export.review" | "standards.review.writeback" | "standards.search";
+export type GeneratedCliCommandName = "ai.discovery.inventory" | "ai.discovery.scan" | "config.set" | "config.show" | "data.pack" | "data.records.export" | "data.records.import" | "data.unpack" | "maestro.context.archive" | "maestro.context.create" | "maestro.context.deprecate" | "maestro.context.get" | "maestro.context.list" | "maestro.context.preview-with-prompt" | "maestro.context.serialize" | "maestro.context.share" | "maestro.context.update" | "maestro.install" | "maestro.profile.create" | "maestro.profile.get" | "maestro.profile.list" | "maestro.profile.sandbox" | "maestro.profile.update" | "maestro.prompt.archive" | "maestro.prompt.create" | "maestro.prompt.deprecate" | "maestro.prompt.get" | "maestro.prompt.list" | "maestro.prompt.render" | "maestro.prompt.share" | "maestro.prompt.update" | "maestro.registry.activate" | "maestro.registry.deprecate" | "maestro.registry.discover" | "maestro.registry.get" | "maestro.registry.health" | "maestro.registry.list" | "maestro.registry.register" | "maestro.registry.retire" | "maestro.repair" | "maestro.uninstall" | "maestro.update" | "maestro.workbench.archive" | "maestro.workbench.compose" | "maestro.workbench.create" | "maestro.workbench.get" | "maestro.workbench.list" | "maestro.workbench.update" | "otto.artifact.verify.checksum" | "otto.diagnostics.install" | "otto.diagnostics.packages" | "otto.diagnostics.remove" | "otto.diagnostics.repair" | "otto.diagnostics.run" | "otto.diagnostics.update" | "otto.env.validate.host" | "otto.env.validate.paths" | "otto.env.validate.runtime" | "otto.install.orchestrate" | "otto.layout.get" | "otto.layout.reset" | "otto.layout.save" | "otto.logs.export" | "otto.logs.settings.get" | "otto.logs.settings.save" | "otto.notification.emit" | "otto.notification.list" | "otto.package.verify.manifest" | "otto.telemetry.snapshot" | "service.install" | "service.start" | "service.status" | "service.stop" | "service.uninstall" | "standards.catalog.import" | "standards.catalog.validate" | "standards.crosswalk.query" | "standards.crosswalk.refresh" | "standards.export.facts" | "standards.export.review" | "standards.review.writeback" | "standards.search";
 
 export const generatedCliCommands: GeneratedCliCommandName[] = [
   "ai.discovery.inventory",
@@ -54,12 +54,17 @@ export const generatedCliCommands: GeneratedCliCommandName[] = [
   "maestro.workbench.get",
   "maestro.workbench.list",
   "maestro.workbench.update",
+  "otto.artifact.verify.checksum",
   "otto.diagnostics.install",
   "otto.diagnostics.packages",
   "otto.diagnostics.remove",
   "otto.diagnostics.repair",
   "otto.diagnostics.run",
   "otto.diagnostics.update",
+  "otto.env.validate.host",
+  "otto.env.validate.paths",
+  "otto.env.validate.runtime",
+  "otto.install.orchestrate",
   "otto.layout.get",
   "otto.layout.reset",
   "otto.layout.save",
@@ -68,6 +73,7 @@ export const generatedCliCommands: GeneratedCliCommandName[] = [
   "otto.logs.settings.save",
   "otto.notification.emit",
   "otto.notification.list",
+  "otto.package.verify.manifest",
   "otto.telemetry.snapshot",
   "service.install",
   "service.start",

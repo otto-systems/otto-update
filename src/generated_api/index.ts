@@ -2553,6 +2553,71 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.artifact.verify.checksum",
+    "description": "Verify artifact checksum integrity using a supported digest algorithm.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "artifactPath",
+        "expectedDigest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artifactPath": {
+          "type": "string"
+        },
+        "expectedDigest": {
+          "type": "string"
+        },
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256"
+          ],
+          "default": "sha256"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "artifactPath",
+        "algorithm",
+        "expectedDigest",
+        "actualDigest",
+        "sizeBytes",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoArtifactVerificationError"
+    ],
+    "permissions": [
+      "otto:artifact:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoDeploymentCore.mjs",
+      "handlerExport": "artifactVerifyChecksum",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/artifact/verify/checksum"
+      },
+      "cli": {
+        "group": "otto-artifact",
+        "command": "verify-checksum"
+      },
+      "operationId": "ottoArtifactVerifyChecksum"
+    }
+  },
+  {
     "name": "otto.diagnostics.install",
     "description": "Install a diagnostic package definition.",
     "parameters": {
@@ -2832,6 +2897,269 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "diagnostics update"
       },
       "operationId": "ottoDiagnosticsUpdate"
+    }
+  },
+  {
+    "name": "otto.env.validate.host",
+    "description": "Validate target host platform and architecture readiness.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "targetPlatform": {
+          "type": "string"
+        },
+        "targetArchitecture": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "platform",
+        "architecture",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoEnvironmentValidationError"
+    ],
+    "permissions": [
+      "otto:env:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoDeploymentCore.mjs",
+      "handlerExport": "envValidateHost",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/env/validate/host"
+      },
+      "cli": {
+        "group": "otto-env",
+        "command": "validate-host"
+      },
+      "operationId": "ottoEnvValidateHost"
+    }
+  },
+  {
+    "name": "otto.env.validate.paths",
+    "description": "Validate required path existence and writable path access.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "requiredPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "writablePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoEnvironmentValidationError"
+    ],
+    "permissions": [
+      "otto:env:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoDeploymentCore.mjs",
+      "handlerExport": "envValidatePaths",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/env/validate/paths"
+      },
+      "cli": {
+        "group": "otto-env",
+        "command": "validate-paths"
+      },
+      "operationId": "ottoEnvValidatePaths"
+    }
+  },
+  {
+    "name": "otto.env.validate.runtime",
+    "description": "Validate runtime prerequisites such as Node, npm, and Python.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "requiredNodeVersion": {
+          "type": "string"
+        },
+        "requiredPythonVersion": {
+          "type": "string"
+        },
+        "requireNpm": {
+          "type": "boolean"
+        },
+        "requirePython": {
+          "type": "boolean"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "required",
+        "detected",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoEnvironmentValidationError"
+    ],
+    "permissions": [
+      "otto:env:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoDeploymentCore.mjs",
+      "handlerExport": "envValidateRuntime",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/env/validate/runtime"
+      },
+      "cli": {
+        "group": "otto-env",
+        "command": "validate-runtime"
+      },
+      "operationId": "ottoEnvValidateRuntime"
+    }
+  },
+  {
+    "name": "otto.install.orchestrate",
+    "description": "Run Otto deployment core orchestration checks for validate/install/repair readiness.",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "validate",
+            "install",
+            "repair"
+          ],
+          "default": "validate"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        },
+        "targetPlatform": {
+          "type": "string"
+        },
+        "targetArchitecture": {
+          "type": "string"
+        },
+        "requiredNodeVersion": {
+          "type": "string"
+        },
+        "requiredPythonVersion": {
+          "type": "string"
+        },
+        "requireNpm": {
+          "type": "boolean"
+        },
+        "requirePython": {
+          "type": "boolean"
+        },
+        "ottoPayloadPath": {
+          "type": "string"
+        },
+        "maestroPayloadPath": {
+          "type": "string"
+        },
+        "requiredPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "writablePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "mode",
+        "dryRun",
+        "orchestratedAt",
+        "steps",
+        "failures",
+        "recovery",
+        "target"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoInstallOrchestrationError"
+    ],
+    "permissions": [
+      "otto:install:manage"
+    ],
+    "routing": {
+      "handlerModule": "ottoDeploymentCore.mjs",
+      "handlerExport": "installOrchestrate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/install/orchestrate"
+      },
+      "cli": {
+        "group": "otto-install",
+        "command": "orchestrate"
+      },
+      "operationId": "ottoInstallOrchestrate"
     }
   },
   {
@@ -3208,6 +3536,62 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "notification list"
       },
       "operationId": "ottoNotificationList"
+    }
+  },
+  {
+    "name": "otto.package.verify.manifest",
+    "description": "Verify required manifest fields and basic package metadata integrity.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "manifestPath"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        },
+        "requiredFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "manifestPath",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoPackageVerificationError"
+    ],
+    "permissions": [
+      "otto:package:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoDeploymentCore.mjs",
+      "handlerExport": "packageVerifyManifest",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/package/verify/manifest"
+      },
+      "cli": {
+        "group": "otto-package",
+        "command": "verify-manifest"
+      },
+      "operationId": "ottoPackageVerifyManifest"
     }
   },
   {
