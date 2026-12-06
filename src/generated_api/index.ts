@@ -2732,6 +2732,61 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.contract.validate.manifest",
+    "description": "Validate contract files referenced by an install manifest.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "manifestPath",
+        "installRoot"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        },
+        "installRoot": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "manifestPath",
+        "installRoot",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoContractValidationError"
+    ],
+    "permissions": [
+      "otto:contract:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoAutonomousRemediation.mjs",
+      "handlerExport": "contractValidateManifest",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/contract/validate/manifest"
+      },
+      "cli": {
+        "group": "otto-contract",
+        "command": "validate-manifest"
+      },
+      "operationId": "ottoContractValidateManifest"
+    }
+  },
+  {
     "name": "otto.diagnostics.install",
     "description": "Install a diagnostic package definition.",
     "parameters": {
@@ -3289,6 +3344,56 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.install.verify.manifest",
+    "description": "Verify install manifest structure and required repository metadata.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "manifestPath"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "manifestPath",
+        "checks",
+        "failures",
+        "recovery"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoInstallVerifyError"
+    ],
+    "permissions": [
+      "otto:install:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoAutonomousRemediation.mjs",
+      "handlerExport": "installVerifyManifest",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/install/verify/manifest"
+      },
+      "cli": {
+        "group": "otto-install",
+        "command": "verify-manifest"
+      },
+      "operationId": "ottoInstallVerifyManifest"
+    }
+  },
+  {
     "name": "otto.layout.get",
     "description": "Read the user's persisted Maestro UI layout.",
     "parameters": {
@@ -3665,6 +3770,65 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
     }
   },
   {
+    "name": "otto.package.acquire.repository",
+    "description": "Acquire or refresh a repository package from source control.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "repository",
+        "installRoot"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "installRoot": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "repositoryId",
+        "repoPath",
+        "action",
+        "message"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoPackageAcquireError"
+    ],
+    "permissions": [
+      "otto:package:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoAutonomousRemediation.mjs",
+      "handlerExport": "packageAcquireRepository",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/package/acquire/repository"
+      },
+      "cli": {
+        "group": "otto-package",
+        "command": "acquire-repository"
+      },
+      "operationId": "ottoPackageAcquireRepository"
+    }
+  },
+  {
     "name": "otto.package.verify.manifest",
     "description": "Verify required manifest fields and basic package metadata integrity.",
     "parameters": {
@@ -3718,6 +3882,147 @@ export const generatedCommandSchemas: GeneratedCommandSchema[] = [
         "command": "verify-manifest"
       },
       "operationId": "ottoPackageVerifyManifest"
+    }
+  },
+  {
+    "name": "otto.recovery.policy.evaluate",
+    "description": "Evaluate autonomous remediation policy action (retry, rollback, escalate).",
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "attemptCount": {
+          "type": "integer"
+        },
+        "maxAttempts": {
+          "type": "integer"
+        },
+        "rollbackAvailable": {
+          "type": "boolean"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "failureClass": {
+          "type": "string"
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "attemptCount",
+        "maxAttempts",
+        "severity",
+        "failureClass",
+        "rollbackAvailable",
+        "action",
+        "delaySeconds",
+        "escalate",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoRecoveryPolicyError"
+    ],
+    "permissions": [
+      "otto:recovery:read"
+    ],
+    "routing": {
+      "handlerModule": "ottoAutonomousRemediation.mjs",
+      "handlerExport": "recoveryPolicyEvaluate",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/recovery/policy/evaluate"
+      },
+      "cli": {
+        "group": "otto-recovery",
+        "command": "policy-evaluate"
+      },
+      "operationId": "ottoRecoveryPolicyEvaluate"
+    }
+  },
+  {
+    "name": "otto.recovery.repair.execute",
+    "description": "Execute autonomous remediation repair flow for install manifests.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "manifestPath"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        },
+        "installRoot": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "install",
+            "repair",
+            "validate"
+          ],
+          "default": "repair"
+        },
+        "dryRun": {
+          "type": "boolean",
+          "default": false
+        },
+        "maxAttempts": {
+          "type": "integer",
+          "default": 3
+        },
+        "autoRollback": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "returnType": {
+      "type": "object",
+      "required": [
+        "ok",
+        "mode",
+        "verification",
+        "acquisitions",
+        "contractValidation",
+        "rollback",
+        "policy"
+      ],
+      "additionalProperties": true
+    },
+    "errorTypes": [
+      "OttoRecoveryRepairError"
+    ],
+    "permissions": [
+      "otto:recovery:write"
+    ],
+    "routing": {
+      "handlerModule": "ottoAutonomousRemediation.mjs",
+      "handlerExport": "recoveryRepairExecute",
+      "exposedAs": [
+        "cli",
+        "api"
+      ],
+      "http": {
+        "method": "POST",
+        "path": "/v1/commands/otto/recovery/repair/execute"
+      },
+      "cli": {
+        "group": "otto-recovery",
+        "command": "repair-execute"
+      },
+      "operationId": "ottoRecoveryRepairExecute"
     }
   },
   {
